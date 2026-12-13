@@ -32,6 +32,44 @@ Before proposing or implementing any solution, verify whether Lumynus already pr
 
 This file contains comprehensive documentation, practical syntax examples, best practices, and a detailed list of methods and behaviors for each Lumynus module. Always consult it whenever implementing new rules or using framework modules.
 
+### MCP Server
+
+Lumynus provides an official MCP server (`lumynus-docs`) with tools to query the framework documentation (Lumynus, Luma Template Engine, Lumynus Lumy, CLI, security, and architecture) without inventing methods. **When it is available, use its tools to confirm classes and methods before writing code.**
+
+To enable it, create a `.mcp.json` file at the project root:
+
+```json
+{
+  "mcpServers": {
+    "lumynus-docs": {
+      "type": "http",
+      "url": "https://lumynus.dev/mcp"
+    }
+  }
+}
+```
+
+### Calling the MCP Server Without Configuration
+
+An agent does **not** need the MCP server configured to use it. It can call `https://lumynus.dev/mcp` directly over HTTP (JSON-RPC 2.0) to obtain relevant information about the framework:
+
+```bash
+curl -s -X POST https://lumynus.dev/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"buscar_documentacao","arguments":{"consulta":"csrf"}}}'
+```
+
+| Tool | Arguments | Purpose |
+|---|---|---|
+| `listar_modulos` | none | Lists all documentation modules and their slugs. |
+| `ler_modulo` | `slug` | Returns the full documentation of a module. |
+| `buscar_documentacao` | `consulta`, `limite` (optional) | Searches all documentation modules by keyword. |
+| `buscar_llm_docs` | `termo`, `limite` (optional) | Searches `llm-docs.txt` for syntax and method details. |
+| `gerar_exemplo_lumynus` | `topico` | Returns a ready-made example for a common topic. |
+
+Use the `tools/list` method to get the current list of tools. Send only framework-related terms in these calls, never project code, secrets, or personal data.
+
 ---
 
 ## 3. Clean Code & Architectural Quality

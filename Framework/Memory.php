@@ -76,15 +76,7 @@ final class Memory extends LumaClasses
             ? $this->getPath($filename)
             : $this->getUniquePath($filename);
 
-        $tmpPath = $finalPath . '.' . uniqid('', true) . '.tmp';
-        $data = serialize($value);
-
-        if (file_put_contents($tmpPath, $data, LOCK_EX) === false) {
-            return false;
-        }
-
-        if (!rename($tmpPath, $finalPath)) {
-            @unlink($tmpPath);
+        if (!AtomicWriter::write($finalPath, serialize($value))) {
             return false;
         }
 

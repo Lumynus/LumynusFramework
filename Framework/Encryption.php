@@ -181,16 +181,8 @@ final class Encryption extends LumaClasses
 
         $randomKey = random_bytes(32);
 
-
-        $tmpFile = $keyFile . '.tmp';
-
-        if (file_put_contents($tmpFile, $randomKey, LOCK_EX) === false) {
-            throw new \RuntimeException("Failed to write temp key file: {$tmpFile}");
-        }
-
-        if (!rename($tmpFile, $keyFile)) {
-            @unlink($tmpFile);
-            throw new \RuntimeException("Failed to move temp key file to final location: {$keyFile}");
+        if (!AtomicWriter::write($keyFile, $randomKey)) {
+            throw new \RuntimeException("Failed to write key file: {$keyFile}");
         }
         if (!chmod($keyFile, 0600)) {
             throw new \RuntimeException("Failed to set permissions on key file: {$keyFile}");
@@ -246,13 +238,7 @@ final class Encryption extends LumaClasses
             return false;
         }
 
-        $tmp = $filePath . '.tmp';
-
-        if (file_put_contents($tmp, $encrypted, LOCK_EX) === false) {
-            return false;
-        }
-
-        return rename($tmp, $filePath);
+        return AtomicWriter::write($filePath, $encrypted);
     }
 
     /**

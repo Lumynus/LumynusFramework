@@ -107,6 +107,11 @@ class ErrorHandler extends LumaClasses
         });
 
         set_error_handler(function ($severity, $message, $file, $line) use ($configFile, $renderError) {
+            // Respects the @ operator and error_reporting(); PHP then handles it silently.
+            if (!(error_reporting() & $severity)) {
+                return false;
+            }
+
             $renderError(
                 ErrorPayload::fromPhpError($severity, $message, $file, $line),
                 self::debugActive($configFile)

@@ -336,14 +336,8 @@ class Luma extends LumaClasses
             throw new TemplateCompilationException("Template compilation failed. The compiled content is empty.");
         }
 
-        $tmpFile = $cacheFile . '.tmp';
-        if (file_put_contents($tmpFile, $compiled, LOCK_EX) === false) {
+        if (!AtomicWriter::write($cacheFile, $compiled)) {
             throw new TemplateCompilationException("Error writing cache");
-        }
-
-        if (!rename($tmpFile, $cacheFile)) {
-            unlink($tmpFile);
-            throw new TemplateCompilationException("Error clearing cache");
         }
     }
 
