@@ -14,7 +14,7 @@ use Lumynus\Contracts\LumaStrictContract;
 abstract class LumaClasses implements LumaStrictContract
 {
 
-    public const VERSION = '1.10.5';
+    public const VERSION = '1.10.6';
 
     public const AUTHOR = 'WelenySantos <welenysantos@gmail.com>';
 
