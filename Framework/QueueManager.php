@@ -28,7 +28,6 @@ final class QueueManager extends LumaClasses
     /**
      * Constructor. Initializes queue directory based on project configuration.
      * 
-     * @param bool $debug Enables debug logging
      * @throws \RuntimeException If queue directory cannot be created
      */
     public function __construct()
@@ -120,7 +119,6 @@ final class QueueManager extends LumaClasses
                 return false;
             }
 
-            $this->log("Insert successful, bytes written: {$bytes}");
             return true;
         } catch (\Throwable $e) {
             $this->log("Insert exception: " . $e->getMessage());
@@ -281,9 +279,7 @@ final class QueueManager extends LumaClasses
             if (!@unlink($filePath)) {
                 $this->log("Failed to delete queue file: {$filePath}");
                 return false;
-            } else {
-                $this->log("Queue file deleted: {$filePath}");
-            }
+            } 
         } else {
             $this->log("Queue file does not exist: {$filePath}");
             return false;
