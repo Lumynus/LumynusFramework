@@ -63,17 +63,17 @@ class DebugErrorPage extends LumaClasses
         $mergedData = array_merge($this->defaultData, $data);
         $errorTemplate = $this->replacePlaceholders($this->template, $mergedData);
 
-        // Adiciona JavaScript de limpeza no início do template
+        // Adds cleanup JavaScript at the start of the template
         $cleanupScript = '
     <script>
-        // Executa imediatamente para limpar qualquer conteúdo anterior
+        // Runs immediately to clear any previous content
         (function() {
             if (document.body) {
                 document.body.innerHTML = "";
                 document.body.className = "";
             }
 
-            // Remove qualquer CSS ou JS anterior
+            // Removes any previous CSS or JS
             const existingStyles = document.querySelectorAll("style:not([data-error-template])");
             existingStyles.forEach(style => style.remove());
 
@@ -86,7 +86,7 @@ class DebugErrorPage extends LumaClasses
         })();
     </script>';
 
-        // Adiciona o script no início do template
+        // Adds the script at the start of the template
         $cleanTemplate = str_replace('<head>', '<head>' . $cleanupScript, $errorTemplate);
 
         return $cleanTemplate;

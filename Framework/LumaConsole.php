@@ -26,30 +26,30 @@ class LumaConsole extends LumaClasses
 
 
     /**
-     * Executa o console com os argumentos fornecidos
+     * Runs the console with the given arguments
      *
-     * @param array $args Argumentos do console
+     * @param array $args Console arguments
      */
     public static function run(array $args)
     {
-        // Remove o nome do script
+        // Remove the script name
         unset($args[0]);
-        $args = array_values($args); // Reindexa o array para que o índice 0 seja o comando
+        $args = array_values($args); // Reindex the array so that index 0 is the command
 
-        // Se não houver comandos, retorna erro
+        // If no command is given, show the help menu
         if (empty($args)) {
             self::help();
             return;
         }
 
-        // Comando e argumentos restantes
+        // Command and remaining arguments
         $rawCommand = $args[0];
 
-        // aceita: make:User, make:user, make:user:create
+        // accepts: make:User, make:user, make:user:create
         if (str_contains($rawCommand, ':')) {
             [$command, $subCommand] = explode(':', $rawCommand, 2);
 
-            // reescreve os argumentos
+            // rewrites the arguments
             $commandArgs = array_merge([$subCommand], array_slice($args, 1));
         } else {
             $command = $rawCommand;
@@ -57,9 +57,9 @@ class LumaConsole extends LumaClasses
         }
 
 
-        // Lista de comandos disponíveis
+        // List of available commands
         $commands = [
-            # Dados do Sistema
+            # System data
             'help' => 'Mostrar menu de ajuda',
             'status' => 'Mostrar funcionamento do sistema',
             'version' => 'Mostrar versão do aplicativo',
@@ -67,19 +67,19 @@ class LumaConsole extends LumaClasses
             'mode' => 'Mostrar modo atual do aplicativo',
             'server' => 'Iniciar servidor de desenvolvimento',
 
-            # Limpar arquivos
+            # Clear files
             'clear' => 'Limpar arquivos temporários e cache',
 
-            # Criptografia
+            # Encryption
             'key' => 'Gerar chave de criptografia',
             'removeKey' => 'Remover chave de criptografia',
             'encrypt' => 'Criptografar dados',
             'decrypt' => 'Descriptografar dados',
             'encryptSave' => 'Criptografar dados e salvar em arquivo',
 
-            # Criações
+            # Creation
             'controller' => 'Criar um novo controlador',
-            # Criações
+            # Creation
             'command' => 'Criar um novo comando',
             //'model' => 'Criar um novo modelo',
             'inspect' => 'Iniciar o inspector',
@@ -90,9 +90,9 @@ class LumaConsole extends LumaClasses
             'nginxConf' => 'Cria um arquivo conf de exemplo'
         ];
 
-        // Verifica se o comando existe
+        // Check whether the command exists
         if (isset($commands[$command])) {
-            // Chama o método correspondente passando os argumentos
+            // Call the matching method, passing the arguments
             self::{$command}($commandArgs);
         } else {
 
@@ -101,10 +101,10 @@ class LumaConsole extends LumaClasses
     }
 
     /**
-     * Exibe mensagens de erro
+     * Displays error messages
      *
-     * @param string $type Tipo de erro
-     * @return string Mensagem de erro formatada
+     * @param string $type Error type
+     * @return string Formatted error message
      */
     private static function errors(string $type)
     {
@@ -122,12 +122,12 @@ EOT
     }
 
     /**
-     * Exibe o menu de ajuda
+     * Displays the help menu
      */
     private static function help($data = '')
     {
 
-        // Definindo as cores ANSI para PHP
+        // Defining the ANSI colors for PHP
         $BOLD = self::$BOLD;
         $BLUE = self::$BLUE;
         $YELLOW = self::$YELLOW;
@@ -180,7 +180,7 @@ EOT
     }
 
     /**
-     * Exibe a versão do aplicativo e do PHP
+     * Displays the application and PHP versions
      */
     private static function version($data)
     {
@@ -189,22 +189,22 @@ EOT
     }
 
     /**
-     * Exibe informações do sistema
+     * Displays system information
      */
     private static function info($data)
     {
-        // Closure para formatar status
+        // Closure to format status
         $formatStatus = function ($condition) {
             return $condition ? self::$GREEN . 'Enabled' . self::$RESET : self::$RED . 'Disabled' . self::$RESET;
         };
 
-        // Cabeçalho
+        // Header
         echo "\n\n" . self::$YELLOW . "Lumynus Framework - A simple and lightweight PHP framework" . self::$RESET . "\n";
         echo "Developed by Weleny Santos\n";
         echo self::$CYAN . "Version: " . self::$RESET . LumaClasses::VERSION . "\n";
         echo self::$CYAN . "PHP Version: " . self::$RESET . phpversion() . "\n\n";
 
-        // Informações do sistema
+        // System information
         echo "" . self::$YELLOW . "## System Information" . self::$RESET . "\n";
         echo "PHP SAPI: " . php_sapi_name() . PHP_EOL;
         echo "PHP OS: " . PHP_OS . PHP_EOL;
@@ -217,7 +217,7 @@ EOT
         echo "PHP Error Reporting Level: " . error_reporting() . PHP_EOL;
         echo "PHP Timezone: " . date_default_timezone_get() . PHP_EOL . PHP_EOL;
 
-        // Extensões principais
+        // Main extensions
         echo "" . self::$YELLOW . "## Core Extensions" . self::$RESET . "\n";
         $extensions = [
             'openssl',
@@ -275,7 +275,7 @@ EOT
     private static function status($data)
     {
 
-        // Closure para formatar status
+        // Closure to format status
         $formatStatus = function ($condition) {
             return $condition ? self::$GREEN . 'Enabled' . self::$RESET : self::$RED . 'Disabled' . self::$RESET;
         };
@@ -309,7 +309,7 @@ EOT
     }
 
     /**
-     * Exibe o modo atual do aplicativo (produção ou desenvolvimento)
+     * Displays the current application mode (production or development)
      */
     private static function mode($data)
     {
@@ -339,9 +339,9 @@ EOT
     }
 
     /**
-     * Limpa arquivos temporários e cache
+     * Clears temporary files and cache
      *
-     * @param array $data Tipos de arquivos a serem limpos (cache, logs)
+     * @param array $data File types to clear (cache, logs)
      */
     private static function clear(array $data)
     {
@@ -379,10 +379,10 @@ EOT
     }
 
     /**
-     * Deleta arquivos e pastas recursivamente
+     * Deletes files and folders recursively
      *
-     * @param string $path Caminho do diretório
-     * @return int Número de arquivos deletados
+     * @param string $path Directory path
+     * @return int Number of deleted files
      */
     private static function deleteRecursive(string $path): int
     {
@@ -418,7 +418,7 @@ EOT
     }
 
     /**
-     * Cria uma nova chave de criptografia
+     * Creates a new encryption key
      *
      * @param array $data
      */
@@ -496,12 +496,12 @@ EOT
     }
 
     /**
-     * Lê arquivos criptografados e retorna os dados descriptografados
+     * Reads encrypted files and returns the decrypted data
      *
-     * @param mixed $data Caminho do arquivo ou dados criptografados
-     * @param string|null $keyName Nome do arquivo da chave PEM (opcional)
-     * @return mixed Dados descriptografados
-     * @throws \RuntimeException Se a chave não for encontrada ou se ocorrer um erro ao descriptografar
+     * @param mixed $data File path or encrypted data
+     * @param string|null $keyName PEM key file name (optional)
+     * @return mixed Decrypted data
+     * @throws \RuntimeException If the key is not found or decryption fails
      */
     private static function decrypt($data)
     {
@@ -947,11 +947,11 @@ PHP;
 
         /*
      * ============================================================
-     * IDENTIFICA O ALVO DA OPERAÇÃO
+     * IDENTIFIES THE OPERATION TARGET
      * ============================================================
      *
      * luma lint
-     *     -> todo o src/
+     *     -> the whole src/
      *
      * luma lint Controllers
      *     -> src/Controllers/
@@ -960,14 +960,14 @@ PHP;
      *     -> src/Controllers/
      *
      * luma lint Controllers/UserController.php
-     *     -> arquivo específico
+     *     -> specific file
      */
 
         if (empty($data[0])) {
-            // Nenhum argumento: analisa todo o src
+            // No argument: analyze the whole src
             $diretorio = $src;
         } else {
-            // Remove / ou \ do início/final
+            // Remove leading/trailing / or \
             $argumento = trim($data[0], '/\\');
 
             $caminho = $src
@@ -980,11 +980,11 @@ PHP;
 
             if (is_file($caminho)) {
 
-                // Arquivo específico
+                // Specific file
                 $arquivos[$argumento] = $caminho;
             } elseif (is_dir($caminho)) {
 
-                // Diretório específico
+                // Specific directory
                 $diretorio = $caminho;
             } else {
 
@@ -997,7 +997,7 @@ PHP;
 
         /*
      * ============================================================
-     * ENCONTRA OS ARQUIVOS PHP
+     * FINDS THE PHP FILES
      * ============================================================
      */
 
@@ -1031,14 +1031,14 @@ PHP;
                 $filePath = $arquivo->getPathname();
 
                 /*
-             * Converte o caminho absoluto para o caminho
-             * relativo ao src.
+             * Converts the absolute path to the path
+             * relative to src.
              *
-             * Exemplo:
+             * Example:
              *
              * C:\projeto\src\Controllers\User.php
              *
-             * vira:
+             * becomes:
              *
              * Controllers\User.php
              */
@@ -1048,7 +1048,7 @@ PHP;
                 );
 
                 /*
-             * Transforma o caminho em namespace/classe.
+             * Turns the path into a namespace/class.
              */
                 $class = str_replace(
                     ['/', '\\'],
@@ -1068,7 +1068,7 @@ PHP;
 
         /*
      * ============================================================
-     * NENHUM ARQUIVO ENCONTRADO
+     * NO FILES FOUND
      * ============================================================
      */
 
@@ -1100,8 +1100,8 @@ PHP;
             if (file_exists($arquivo)) {
 
                 /*
-             * Usa exatamente o PHP que está executando
-             * o Lumynus.
+             * Uses exactly the PHP that is running
+             * Lumynus.
              */
                 $output = shell_exec(
                     escapeshellarg(PHP_BINARY)
@@ -1129,7 +1129,7 @@ PHP;
                     $result = 'Syntax errors found';
 
                     /*
-                 * Pega a linha do erro.
+                 * Gets the error line.
                  */
                     preg_match(
                         '/on line (\d+)/i',
@@ -1140,9 +1140,9 @@ PHP;
                     $line = $lineMatch[1] ?? '-';
 
                     /*
-                 * Pega somente a mensagem do erro.
+                 * Gets only the error message.
                  *
-                 * Exemplo:
+                 * Example:
                  *
                  * syntax error, unexpected token "return"
                  */
@@ -1763,7 +1763,7 @@ PHP;
 
 
     /**
-     * Diagnostica problemas de permissão e propriedade
+     * Diagnoses permission and ownership problems
      *
      * @param array $data
      */
